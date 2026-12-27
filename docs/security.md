@@ -89,6 +89,10 @@ app isn't built for that.
   address, every successful login, every ban, and every change to accounts
   and passwords goes to a file per day that is never deleted. See
   [Security log](operations.md#security-log).
+- **Traffic statistics** hold sums per hour and user, and per day, item and
+  user. They contain no addresses, URLs or browser names. Admins see how much
+  each user transfers and which items cause the most traffic. The page
+  doesn't say who loaded an item, but the database holds it.
 
 ## Reverse proxy and client addresses
 

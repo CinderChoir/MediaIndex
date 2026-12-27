@@ -35,6 +35,9 @@ a login, and every query only returns private items to their owner.
 | `GET /` | Gallery. Query: `search`, `exclude_tags`, `type` (`all`, `image`, `gif`, `video`), `sort` (`newest`, `oldest`, `random`), `hide_ai`, `private_only=1` |
 | `GET /feed` | Feed |
 | `GET /tags` | Tag list |
+| `GET /stats`, `GET /stats/traffic` | Statistics |
+| `GET /api/stats/library?tz=<zone>` | The figures of the Library tab as JSON. `tz` is a time zone name like `Europe/Berlin`; UTC without it. |
+| `GET /api/stats/traffic?range=<range>&tz=<zone>` | The figures of the Traffic tab as JSON. `range` is `24h`, `7d`, `30d` (default), `90d`, `1y` or `all`. |
 | `GET`, `POST /upload` | Upload page, and the upload form's target. The page posts with `X-Requested-With: XMLHttpRequest` to show progress, and gets JSON back instead of a redirect: `messages` (each a `category` and `text`) and `counts` (`ok`, `duplicate`, `error`). |
 | `GET /queue` | **Untagged**: the WebDAV inbox queue and the app password |
 | `GET /settings` | Settings: password, Telegram and Discord linking |

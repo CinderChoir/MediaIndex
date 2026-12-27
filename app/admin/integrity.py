@@ -40,10 +40,15 @@ def _listdir_files(folder):
         return {}
 
 
+def file_sizes(folder):
+    """{name: bytes} for a flat folder."""
+    return {name: size for name, (size, _) in _listdir_files(folder).items()}
+
+
 def folder_stats(folder):
     """Return (file_count, total_bytes) for a flat folder."""
-    files = _listdir_files(folder)
-    return len(files), sum(size for size, _ in files.values())
+    sizes = file_sizes(folder)
+    return len(sizes), sum(sizes.values())
 
 
 def scan():

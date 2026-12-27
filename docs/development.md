@@ -89,6 +89,8 @@ app/
     dupes_db.py        duplicate-finder SQL  thumb_repair.py  thumbnail repairs
   admin/               admin panel, integrity check, duplicate finder, site logins
   dav/                 WebDAV: app-password auth and per-user folders
+  stats/               the Stats page: traffic.py counts requests, db.py
+                       holds the SQL, library.py the library figures
   main/                favicon, robots.txt
   templates/, static/  Jinja2 templates, CSS and plain JavaScript (no build step)
 bots_common/           shared by both bots: yt-dlp resolver, link and tag
@@ -110,7 +112,8 @@ by git.
 ## Design rules
 
 - **Routes contain no SQL.** All database access lives in `auth/db.py`,
-  `media/db.py`, `media/staging_db.py` and `media/dupes_db.py`; file and
+  `media/db.py`, `media/staging_db.py`, `media/dupes_db.py` and
+  `stats/db.py`; file and
   image processing in `media/processing.py` and `media/phash.py`.
 - **Tags have one set of rules,** in `app/media/tagging.py`: a tag is the
   trimmed text between commas, and stored tag strings are always in that

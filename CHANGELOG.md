@@ -6,6 +6,22 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Stats page** (`/stats`), in the navigation bar for everyone. Its
+  *Library* tab shows items and storage, what was added per month, growth
+  over time, types, formats, file sizes, resolutions, uploaders, top tags,
+  largest files, when uploads happen and a few records. It covers the
+  items you can see in the gallery; admins also get disk space and figures
+  for the whole index.
+- **Traffic statistics**, on the Stats page's *Traffic* tab: data
+  downloaded and uploaded, requests, kinds of content, devices, busiest
+  hours and the items with the most traffic, for the last 24 hours up to
+  all time. Users see their own traffic; admins see everybody's, per user,
+  and the sign-ins from the security log. Counting starts with this
+  version, since nothing was recorded before. Only sums per hour are
+  stored, no IP addresses and no URLs.
+
 ## [1.6.2] — 2026-12-23
 
 Fixes several ways files could be lost: overlapping privacy changes,

@@ -44,6 +44,11 @@ and the addresses that are close to it. You can lift a ban, or ban an
 address yourself. Automatic bans expire after `BAN_DURATION_HOURS` (24);
 bans you set never expire. See [Security](security.md#logins-and-bans).
 
+More numbers are on the [Stats page](using.md#stats). For admins it also
+shows disk space, figures for the whole index, everybody's traffic and
+recent sign-ins. Other users' private items stay hidden there: they count
+in the totals of the whole index, but never appear by name.
+
 ## Tags
 
 **Rename** a tag across the whole library, or **remove** it everywhere.

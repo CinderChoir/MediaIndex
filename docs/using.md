@@ -4,7 +4,7 @@ Everything here needs an account; an admin creates it for you. The first
 time you log in, and after an admin resets your password, you replace the
 password the admin gave you with one of your own. The navigation bar has
 **Gallery**, **Feed**, **Upload**, **Untagged** (the [WebDAV
-inbox](webdav.md)) and **Tags**, plus the cogwheel for your **Settings**.
+inbox](webdav.md)), **Tags** and **Stats**, plus the cogwheel for your **Settings**.
 Admins also see **Admin** ([Admin panel](admin.md)). In a narrower
 window, Settings, Admin and Sign Out are in a menu behind your name.
 
@@ -14,6 +14,7 @@ window, Settings, Admin and Sign Out are in a menu behind your name.
 - [Gallery](#gallery)
 - [Feed](#feed)
 - [Tags](#tags)
+- [Stats](#stats)
 - [Upload](#upload)
 - [Private media](#private-media)
 - [Who can change what](#who-can-change-what)
@@ -111,6 +112,28 @@ see [Admin](admin.md#tags).
 Every item is tagged automatically with its type (`image`, `gif` or
 `video`) and its owner (`user:<name>`). A tag is the text between two
 commas, so `alpha, beta` is stored as the two tags `alpha` and `beta`.
+
+## Stats
+
+The stats page (`/stats`) has two tabs. Point at a chart, or focus it and
+use the arrow keys, to read single values; **Show as table** lists them.
+
+**Library** describes the items you can see in the gallery: how many there
+are and how much space they take, what was added per month, types, formats,
+file sizes, uploaders, top tags, the largest files, and when uploads
+happen. Resolution and shape are known only for items the admin's
+[duplicate scan](admin.md#duplicate-finder) has measured.
+
+**Traffic** shows what you downloaded and uploaded, for the last 24 hours
+up to all time. Admins see everybody's traffic. Good to know:
+
+- Counting began when the server was updated to the version with this
+  page. The page shows since when.
+- Only content is counted, not the overhead of HTTP and encryption. What
+  your browser takes from its own cache causes no traffic.
+- A video you close early can count for more than reached you: the reverse
+  proxy in front of MediaIndex may already have fetched more of it.
+- The numbers can be a few seconds behind.
 
 ## Upload
 

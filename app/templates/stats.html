@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from '_page_header.html' import page_header %}
+{% block title %}MediaIndex — Stats{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">{% endblock %}
+{% block body_data %}
+  data-stats-tab="{{ tab }}"
+  data-stats-url="{{ url_for('stats.api_library' if tab == 'library' else 'stats.api_traffic') }}"
+  data-index-url="{{ url_for('media.index') }}"
+{% endblock %}
+{% block content %}
+<div class="container">
+  {% include '_flash.html' %}
+  {% call page_header('Stats', 'The items you can see in the gallery' if tab == 'library'
+                      else ('What everyone downloads and uploads' if g.user.is_admin else 'What you download and upload')) %}
+  <div class="stats-tabs">
+    <a href="{{ url_for('stats.library') }}" class="{{ 'active' if tab == 'library' }}"{% if tab == 'library' %} aria-current="page"{% endif %}>Library</a>
+    <a href="{{ url_for('stats.traffic_page') }}" class="{{ 'active' if tab == 'traffic' }}"{% if tab == 'traffic' %} aria-current="page"{% endif %}>Traffic</a>
+  </div>
+  {% endcall %}
+
+  {% if tab == 'traffic' %}
+  <div class="stats-filters">
+    <div class="stats-tabs" role="group" aria-label="Time range">
+      {% for name in ranges %}
+      <button type="button" data-action="stats-range" data-range="{{ name }}" aria-pressed="{{ 'true' if name == default_range else 'false' }}">{{ 'All' if name == 'all' else name }}</button>
+      {% endfor %}
+    </div>
+    <span class="stats-since" id="statsSince"></span>
+  </div>
+  {% endif %}
+
+  {# Drawn by js/stats.js. #}
+  <div id="stats" class="stats-body" aria-live="polite"><p class="stats-note">Loading…</p></div>
+  <noscript><p class="stats-note">This page needs JavaScript.</p></noscript>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/stats.js') }}"></script>
+{% endblock %}

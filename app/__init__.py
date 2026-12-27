@@ -35,6 +35,11 @@ def create_app():
     if Config.DAV_ENABLED:
         from .dav import build_dav_app
         app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {'/dav': build_dav_app()})
+    # Counts for the Stats page. Inside ProxyFix, so a health check is told
+    # from a visitor by its real address; around /dav, so WebDAV counts too.
+    from .stats.traffic import TrafficCounter, init_traffic
+    app.wsgi_app = TrafficCounter(app.wsgi_app)
+    init_traffic(app)
     # ProxyFix runs only for requests whose peer is a trusted proxy; anyone
     # else keeps their real REMOTE_ADDR and loses the forwarded headers, so
     # the ban system and rate limiter can't be fed a spoofed address by a
@@ -59,10 +64,12 @@ def create_app():
     from .media import media_bp
     from .main import main_bp
     from .admin import admin_bp
+    from .stats import stats_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(media_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(stats_bp)
 
     # ── WebDAV staging scanner (one instance across gunicorn workers) ──────
     if Config.STAGING_SCANNER_ENABLED:

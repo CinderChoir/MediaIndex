@@ -52,6 +52,7 @@ what this means for security.
 - **Duplicate detection:** identical files are rejected on upload, and a
   perceptual-hash scanner finds near-duplicates, including re-encoded
   videos, with a reversible quarantine.
+- **Stats** about your library and its traffic, with charts.
 - **Admin panel** for users, IP bans, tags, an integrity check, site
   logins and logs.
 - **Hardened by default:** login rate limits and IP bans, a security log

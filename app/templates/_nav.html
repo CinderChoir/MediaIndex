@@ -21,6 +21,7 @@
     {{ nav_link('media.upload', 'Upload', 'upload', path.startswith('/upload')) }}
     {% call nav_link('media.queue', 'Untagged', 'inbox', path.startswith('/queue')) %}{% if staging_count %}<span class="nav-badge">{{ staging_count }}</span>{% endif %}{% endcall %}
     {{ nav_link('media.tags', 'Tags', 'tag', path.startswith('/tags')) }}
+    {{ nav_link('stats.library', 'Stats', 'chart', path.startswith('/stats')) }}
   </div>
   <div class="nav-right">
     {% if g.user %}

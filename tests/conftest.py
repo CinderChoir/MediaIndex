@@ -40,6 +40,11 @@ import pytest
 from werkzeug.security import generate_password_hash
 
 from app.config import Config
+from app.stats import traffic
+
+# The traffic counter's thread would write between tests; test_stats.py
+# flushes by hand.
+traffic.AUTO_FLUSH = False
 
 # Nothing a test does may write into the real log/, media_files/, … folders:
 # on a server they are the live stack's bind mounts. The app fixture narrows
@@ -285,7 +290,7 @@ def _pg_reset_tables():
     ensure_pg_schema()
     with db_conn() as conn:
         conn.cursor().execute(
-            'TRUNCATE users.failed_logins, users.site_logins, media.staging, '
+            'TRUNCATE stats.traffic, stats.media_traffic, users.failed_logins, users.site_logins, media.staging, '
             'media.media_hash, media.media_hash_meta, media.dupe_dismissed, '
             'media.dupe_quarantine, media.dupe_job, media.media_source, media.media, '
             'users.users RESTART IDENTITY CASCADE'

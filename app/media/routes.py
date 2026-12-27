@@ -315,6 +315,7 @@ def serve_thumb(fname):
 @login_required
 def serve_media(fname):
     owner_uid, filehash = _authorize_file(fname, 'media')
+    g.served_filehash = filehash    # for the traffic counter
     # Cached for good only when the URL names these very bytes (see
     # app.IMMUTABLE_ENDPOINTS); media_url() builds such URLs.
     g.immutable_media = bool(filehash) and \
@@ -629,6 +630,7 @@ def _api_user():
     if uid is None:
         failed_login(auth.username, 'api', known=known)
         return None
+    g.api_user_id = uid     # for the traffic counter
     return {'id': uid, 'username': auth.username}
 
 
