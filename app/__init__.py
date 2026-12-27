@@ -8,6 +8,7 @@ from werkzeug.middleware.dispatcher import DispatcherMiddleware
 
 from .config import Config
 from .extensions import csrf, limiter
+from .file_wrapper import seekable_files
 from .proxy import DEFAULT_TRUSTED, TrustedProxyFix, parse_networks
 from .static_files import init_static, is_current_version
 
@@ -35,6 +36,7 @@ def create_app():
     if Config.DAV_ENABLED:
         from .dav import build_dav_app
         app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {'/dav': build_dav_app()})
+    app.wsgi_app = seekable_files(app.wsgi_app)
     # Counts for the Stats page. Inside ProxyFix, so a health check is told
     # from a visitor by its real address; around /dav, so WebDAV counts too.
     from .stats.traffic import TrafficCounter, init_traffic

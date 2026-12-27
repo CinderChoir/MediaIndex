@@ -22,6 +22,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   version, since nothing was recorded before. Only sums per hour are
   stored, no IP addresses and no URLs.
 
+### Fixed
+
+- Large public videos start and skip without a long wait. For every part
+  the browser asked for, the server first read the whole file up to that
+  point, which took 24 seconds for the end of a 9 GB video, and browsers
+  ask for the end first when a video has its index there.
+
 ## [1.6.2] — 2026-12-23
 
 Fixes several ways files could be lost: overlapping privacy changes,

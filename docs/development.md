@@ -75,6 +75,7 @@ app/
   config.py            settings from the environment
   db_utils.py          connection pool and the schema
   proxy.py             X-Forwarded-* only from trusted peers
+  file_wrapper.py      byte ranges that jump into a file
   notifications.py     queues announcements for the Discord bot (Redis)
   site_logins.py       the bots' site logins: filtering, encryption, revisions
   logging_setup.py     log/app.log and its rotation
