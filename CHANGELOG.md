@@ -22,6 +22,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   version, since nothing was recorded before. Only sums per hour are
   stored, no IP addresses and no URLs.
 
+### Changed
+
+- The repository moved to `github.com/CinderChoir/MediaIndex`, because the
+  owner's GitHub account was renamed. The links in the docs are updated.
+
 ### Fixed
 
 - Large public videos start and skip without a long wait. For every part
@@ -857,13 +862,13 @@ a network folder, Discord and Telegram.
 
 See [Security model](docs/security.md#known-limitations) for details.
 
-[Unreleased]: https://github.com/Houdini99/MediaIndex/compare/v1.6.2...HEAD
-[1.6.2]: https://github.com/Houdini99/MediaIndex/compare/v1.6.1...v1.6.2
-[1.6.1]: https://github.com/Houdini99/MediaIndex/compare/v1.6.0...v1.6.1
-[1.6.0]: https://github.com/Houdini99/MediaIndex/compare/v1.5.0...v1.6.0
-[1.5.0]: https://github.com/Houdini99/MediaIndex/compare/v1.4.0...v1.5.0
-[1.4.0]: https://github.com/Houdini99/MediaIndex/compare/v1.3.0...v1.4.0
-[1.3.0]: https://github.com/Houdini99/MediaIndex/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/Houdini99/MediaIndex/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/Houdini99/MediaIndex/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/Houdini99/MediaIndex/releases/tag/v1.0.0
+[Unreleased]: https://github.com/CinderChoir/MediaIndex/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/CinderChoir/MediaIndex/compare/v1.6.1...v1.6.2
+[1.6.1]: https://github.com/CinderChoir/MediaIndex/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/CinderChoir/MediaIndex/compare/v1.5.0...v1.6.0
+[1.5.0]: https://github.com/CinderChoir/MediaIndex/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/CinderChoir/MediaIndex/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/CinderChoir/MediaIndex/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/CinderChoir/MediaIndex/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/CinderChoir/MediaIndex/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/CinderChoir/MediaIndex/releases/tag/v1.0.0

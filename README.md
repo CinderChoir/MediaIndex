@@ -66,7 +66,7 @@ You need Docker with the Compose plugin, and a reverse proxy with HTTPS on
 a Docker network called `proxy`.
 
 ```bash
-git clone https://github.com/Houdini99/MediaIndex.git && cd MediaIndex
+git clone https://github.com/CinderChoir/MediaIndex.git && cd MediaIndex
 cp docker-compose.yml.example docker-compose.yml && cp .env.example .env
 ./build.sh
 docker network create proxy

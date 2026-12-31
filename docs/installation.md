@@ -73,7 +73,7 @@ Real-Debrid.
 1. **Get the code.**
 
    ```bash
-   git clone https://github.com/Houdini99/MediaIndex.git
+   git clone https://github.com/CinderChoir/MediaIndex.git
    cd MediaIndex
    ```
 
